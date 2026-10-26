@@ -1,2 +1,11 @@
 /mvnw text eol=lf
 *.cmd text eol=crlf
+/mvnw text eol=lf
+*.cmd text eol=crlf
+
+# Force GitHub to show Java as main language
+*.java linguist-language=Java
+*.html linguist-detectable=false
+*.css linguist-detectable=false
+*.js linguist-detectable=false
+uploads/* linguist-detectable=false
