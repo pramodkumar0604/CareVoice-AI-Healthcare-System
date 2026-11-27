@@ -1,51 +1,193 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CareVoice - Login</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>CareVoice - Login | Hospital Network</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
-body{min-height:100vh;background:linear-gradient(135deg,#1e3a8a 0%, #3b82f6 100%);display:flex;align-items:center;justify-content:center;padding:20px}
-.box{background:white;width:100%;max-width:900px;border-radius:24px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,0.25)}
-.left{background:#f8fafc;padding:30px;display:flex;flex-direction:column;justify-content:center}
-.left img{width:100%;height:140px;object-fit:cover;border-radius:16px;margin-bottom:14px}
-.right{padding:36px}
-.logo{font-size:26px;font-weight:800;color:#1d4ed8;letter-spacing:-0.5px}
-.input{width:100%;padding:13px 14px;border:1.5px solid #e2e8f0;border-radius:12px;margin-top:10px;font-size:14px;outline:none}
-.input:focus{border-color:#2563eb}
-.btn{width:100%;padding:13px;background:#2563eb;color:white;border:none;border-radius:12px;font-weight:700;margin-top:18px;cursor:pointer;font-size:15px}
-.btn:hover{background:#1d4ed8}
-@media(max-width:700px){.box{grid-template-columns:1fr}.left{display:none}}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+body{font-family:'Inter',sans-serif}
+.glass{background:rgba(255,255,255,0.95);backdrop-filter:blur(20px)}
+.float{animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.tab-active{background:#2563eb!important;color:white!important}
+input:focus{outline:none;border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(37,99,235,0.15)}
 </style>
 </head>
-<body>
-<div class="box">
-  <div class="left">
-    <h2 style="color:#1e40af;font-weight:800;margin-bottom:12px">🏥 CareVoice AI<br><span style="font-size:13px;color:#64748b;font-weight:600">AI Powered Hospital System</span></h2>
-    <img src="/images/hospital.jpg" onerror="this.src='https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=600'">
-    <img src="/images/scan.jpg" onerror="this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600'">
-    <p style="font-size:11px;color:#64748b;margin-top:12px;line-height:16px">✅ AI Voice Triage<br>✅ 5 Doctors: Usha Rani, Amulya, Hasini, Kumar, Lakshmi<br>✅ Real-time Consultation</p>
+<body class="bg-slate-100 min-h-screen flex">
+
+<!-- LEFT PREMIUM PANEL -->
+<div class="hidden lg:flex w-[52%] relative overflow-hidden flex-col justify-between p-10 text-white">
+  <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1400&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-br from-blue-900/95 via-blue-800/90 to-teal-700/85"></div>
+  
+  <div class="relative flex justify-between items-start">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center text-blue-700 text-[20px] shadow-lg"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div><b class="text-[20px] tracking-tight">CareVoice</b><p class="text-[11px] text-blue-200 -mt-1">AI Health Assistant • Hospital Network</p></div>
+    </div>
+    <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-[11px] font-semibold border border-white/30">● LIVE • Pamuru</span>
   </div>
-  <div class="right">
-    <div class="logo">CareVoice AI</div>
-    <p style="color:#64748b;font-size:13px;margin-top:6px;font-weight:600">Welcome back! Please login</p>
-    <input id="email" class="input" placeholder="Email - ex: pramodkaiser325@gmail.com" value="pramodkaiser325@gmail.com">
-    <input id="pass" type="password" class="input" placeholder="Password" value="123456">
-    <select id="role" class="input">
-      <option value="PATIENT">PATIENT</option>
-      <option value="DOCTOR">DOCTOR</option>
-      <option value="ADMIN">ADMIN</option>
-    </select>
-    <button class="btn" onclick="login()">Login →</button>
-    <p style="font-size:11px;color:#94a3b8;text-align:center;margin-top:14px">Demo: any email/pass works</p>
+
+  <div class="relative">
+    <span class="bg-teal-400 text-teal-950 text-[11px] font-bold px-3 py-1.5 rounded-full">🏥 TRUSTED HOSPITAL NETWORK</span>
+    <h1 class="text-[42px] leading-[1.1] font-black mt-5">Your Health,<br>Our <span class="text-teal-300">Priority.</span></h1>
+    <p class="text-blue-100 text-[14px] mt-3 max-w-[420px] leading-relaxed">AI Voice Triage • Video Consultation • Instant Reports • 7 Specialist Doctors - All in one platform.</p>
+    
+    <!-- Stats -->
+    <div class="flex gap-3 mt-6">
+      <div class="bg-white/15 backdrop-blur border border-white/20 rounded-2xl px-4 py-3 flex-1"><b class="text-[20px]">7+</b><p class="text-[11px] text-blue-200">Specialist Doctors</p></div>
+      <div class="bg-white/15 backdrop-blur border border-white/20 rounded-2xl px-4 py-3 flex-1"><b class="text-[20px]">1200+</b><p class="text-[11px] text-blue-200">Happy Patients</p></div>
+      <div class="bg-white/15 backdrop-blur border border-white/20 rounded-2xl px-4 py-3 flex-1"><b class="text-[20px]">4.9 ⭐</b><p class="text-[11px] text-blue-200">Patient Rating</p></div>
+    </div>
+
+    <!-- Doctors Strip -->
+    <div class="mt-6 bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-4">
+      <p class="text-[11px] font-bold tracking-widest text-blue-200">OUR SPECIALIST TEAM</p>
+      <div class="flex items-center mt-3">
+        <img src="https://i.pravatar.cc/100?img=47" class="w-10 h-10 rounded-full border-2 border-white object-cover" title="Dr. Usha Rani">
+        <img src="https://i.pravatar.cc/100?img=45" class="w-10 h-10 rounded-full border-2 border-white object-cover -ml-2" title="Dr. Hasini">
+        <img src="https://i.pravatar.cc/100?img=32" class="w-10 h-10 rounded-full border-2 border-white object-cover -ml-2" title="Dr. Amulya">
+        <img src="https://i.pravatar.cc/100?img=12" class="w-10 h-10 rounded-full border-2 border-white object-cover -ml-2" title="Dr. Praveen">
+        <img src="https://i.pravatar.cc/100?img=49" class="w-10 h-10 rounded-full border-2 border-white object-cover -ml-2" title="Dr. Anusha">
+        <img src="https://i.pravatar.cc/100?img=44" class="w-10 h-10 rounded-full border-2 border-white object-cover -ml-2" title="Dr. Sneha">
+        <img src="https://i.pravatar.cc/100?img=11" class="w-10 h-10 rounded-full border-2 border-white object-cover -ml-2" title="Dr. Mahendra">
+        <span class="ml-3 text-[12px] text-blue-100 font-medium">7 Doctors Online Now</span>
+      </div>
+      <p class="text-[11px] text-blue-200 mt-2">Cardiology • Neurology • Ortho • Skin • Child • Surgery • General</p>
+    </div>
+  </div>
+
+  <div class="relative flex justify-between items-center text-[11px] text-blue-200">
+    <span>🔒 HIPAA Secure • Encrypted</span><span>© 2026 CareVoice, Pamuru</span>
   </div>
 </div>
+
+<!-- RIGHT LOGIN -->
+<div class="flex-1 flex items-center justify-center p-6 bg-[#f6f8fb]">
+  <div class="w-full max-w-[440px]">
+    <!-- Mobile Logo -->
+    <div class="lg:hidden flex items-center gap-3 mb-6 justify-center">
+      <div class="w-11 h-11 bg-blue-600 rounded-xl flex items-center justify-center text-white text-[20px]"><i class="fa-solid fa-heart-pulse"></i></div>
+      <b class="text-[22px]">CareVoice</b>
+    </div>
+
+    <div class="glass rounded-[28px] shadow-[0_20px_60px_rgba(0,0,0,0.08)] border p-7 sm:p-8">
+      <div class="text-center">
+        <span class="bg-blue-50 text-blue-700 text-[11px] font-bold px-3 py-1.5 rounded-full">👋 WELCOME BACK</span>
+        <h2 class="text-[26px] font-extrabold mt-3">Login to CareVoice</h2>
+        <p class="text-[13px] text-gray-500 mt-1">Access your AI Health Dashboard</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mt-6 text-[13px] font-semibold">
+        <button id="tabEmail" onclick="switchTab('email')" class="tab-active py-2.5 rounded-lg transition">✉️ Email Login</button>
+        <button id="tabPhone" onclick="switchTab('phone')" class="py-2.5 rounded-lg transition text-gray-600">📱 Phone + OTP</button>
+      </div>
+
+      <!-- EMAIL FORM -->
+      <div id="emailForm" class="mt-6 space-y-4">
+        <div>
+          <label class="text-[12px] font-semibold text-gray-700">Email Address</label>
+          <div class="relative mt-1.5">
+            <i class="fa-regular fa-envelope absolute left-3.5 top-3.5 text-gray-400 text-[14px]"></i>
+            <input id="email" type="email" value="patient@gmail.com" placeholder="Enter your email" class="w-full border rounded-xl pl-10 pr-4 py-3 text-[14px] bg-white">
+          </div>
+        </div>
+        <div>
+          <label class="text-[12px] font-semibold text-gray-700">Password</label>
+          <div class="relative mt-1.5">
+            <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-gray-400 text-[14px]"></i>
+            <input id="password" type="password" value="123456" placeholder="Enter password" class="w-full border rounded-xl pl-10 pr-11 py-3 text-[14px] bg-white">
+            <button onclick="togglePass()" class="absolute right-3 top-3 text-gray-400 hover:text-blue-600"><i id="eyeIcon" class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <div>
+          <label class="text-[12px] font-semibold text-gray-700">Login As</label>
+          <div class="grid grid-cols-2 gap-2 mt-1.5">
+            <label class="border-2 border-blue-600 bg-blue-50 rounded-xl py-2.5 text-center text-[13px] font-semibold cursor-pointer"><input type="radio" name="role" value="patient" checked class="hidden">🧑 Patient</label>
+            <label class="border rounded-xl py-2.5 text-center text-[13px] font-semibold cursor-pointer hover:border-blue-300"><input type="radio" name="role" value="doctor" class="hidden">👨‍⚕️ Doctor</label>
+          </div>
+        </div>
+        <div class="flex justify-between items-center text-[12px]">
+          <label class="flex items-center gap-2 text-gray-600"><input type="checkbox" checked class="w-4 h-4 accent-blue-600"> Remember me</label>
+          <a href="#" onclick="alert('Password reset link sent to your email!');return false;" class="text-blue-600 font-semibold">Forgot Password?</a>
+        </div>
+        <button onclick="doLogin()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3.5 rounded-xl font-bold text-[14px] shadow-lg shadow-blue-200 hover:scale-[1.01] transition">Login Securely →</button>
+      </div>
+
+      <!-- PHONE FORM -->
+      <div id="phoneForm" class="mt-6 space-y-4 hidden">
+        <div>
+          <label class="text-[12px] font-semibold text-gray-700">Phone Number</label>
+          <div class="relative mt-1.5">
+            <span class="absolute left-3.5 top-3 text-[14px] font-semibold">+91</span>
+            <input id="phone" type="tel" placeholder="98765 43210" maxlength="10" class="w-full border rounded-xl pl-12 pr-4 py-3 text-[14px] bg-white">
+          </div>
+        </div>
+        <button onclick="sendOTP()" class="w-full bg-slate-900 text-white py-3.5 rounded-xl font-bold text-[14px]">Send OTP →</button>
+        <div id="otpBox" class="hidden">
+          <label class="text-[12px] font-semibold text-gray-700">Enter OTP - Demo OTP: 1234</label>
+          <input id="otp" type="text" placeholder="• • • •" maxlength="4" class="w-full border rounded-xl px-4 py-3 text-[18px] tracking-[10px] text-center mt-1.5 bg-white">
+          <button onclick="verifyOTP()" class="w-full bg-green-600 text-white py-3 rounded-xl font-bold text-[14px] mt-3">Verify OTP & Login</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 my-5"><div class="flex-1 h-px bg-slate-200"></div><span class="text-[11px] text-gray-400 font-semibold">OR CONTINUE WITH</span><div class="flex-1 h-px bg-slate-200"></div></div>
+
+      <button onclick="googleLogin()" class="w-full border py-3 rounded-xl font-semibold text-[13px] flex items-center justify-center gap-2 bg-white hover:bg-slate-50"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5"> Continue with Google</button>
+
+      <!-- Demo -->
+      <button onclick="demoLogin()" class="w-full mt-3 bg-gradient-to-r from-teal-500 to-green-500 text-white py-3 rounded-xl font-bold text-[13px] shadow-lg shadow-teal-100">⚡ Demo Login - 1 Click (For Presentation)</button>
+
+      <p class="text-center text-[12px] text-gray-500 mt-5">New to CareVoice? <a href="#" onclick="alert('Sign Up - Contact Hospital Reception!');return false;" class="text-blue-600 font-bold">Create Account</a></p>
+    </div>
+    <p class="text-center text-[11px] text-gray-400 mt-4">🔒 Your data is encrypted & HIPAA Secure • CareVoice © 2026</p>
+  </div>
+</div>
+
 <script>
-function login(){
-  localStorage.setItem('email',document.getElementById('email').value);
-  localStorage.setItem('role',document.getElementById('role').value);
+function switchTab(t){
+  document.getElementById('tabEmail').className = t==='email' ? 'tab-active py-2.5 rounded-lg transition' : 'py-2.5 rounded-lg transition text-gray-600';
+  document.getElementById('tabPhone').className = t==='phone' ? 'tab-active py-2.5 rounded-lg transition' : 'py-2.5 rounded-lg transition text-gray-600';
+  document.getElementById('emailForm').classList.toggle('hidden', t!=='email');
+  document.getElementById('phoneForm').classList.toggle('hidden', t!=='phone');
+}
+function togglePass(){
+  let p=document.getElementById('password');
+  p.type = p.type==='password' ? 'text' : 'password';
+  document.getElementById('eyeIcon').className = p.type==='password' ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
+}
+async function doLogin(){
+  let email=document.getElementById('email').value;
+  let pass=document.getElementById('password').value;
+  let role=document.querySelector('input[name="role"]:checked').value;
+  if(!email || !pass){ alert('Email & Password enter chey mama'); return; }
+  localStorage.setItem('email',email); localStorage.setItem('role',role);
+  try{ await fetch('http://localhost:8081/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass,role})}); }catch(e){}
+  location.href='dashboard.html';
+}
+function sendOTP(){
+  let ph=document.getElementById('phone').value;
+  if(ph.length!==10){ alert('10-digit phone number enter chey mama'); return; }
+  document.getElementById('otpBox').classList.remove('hidden');
+  alert('Demo OTP: 1234 - Enter chesi Verify kotti');
+}
+function verifyOTP(){
+  if(document.getElementById('otp').value==='1234'){
+    localStorage.setItem('email','+91 '+document.getElementById('phone').value);
+    location.href='dashboard.html';
+  } else alert('Wrong OTP mama! Demo OTP: 1234');
+}
+function googleLogin(){
+  localStorage.setItem('email','patient@gmail.com');
+  location.href='dashboard.html';
+}
+function demoLogin(){
+  localStorage.setItem('email','demo@carevoice.in');
+  localStorage.setItem('role','patient');
   location.href='dashboard.html';
 }
 </script>

@@ -68,7 +68,7 @@
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
-	</dependencies>
+	
 	<!-- 1. EMAIL kosam - Ivi lekunte reminder email velladu -->
   <dependency>
     <groupId>org.springframework.boot</groupId>
@@ -85,6 +85,7 @@
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-web</artifactId>
 </dependency>
+</dependencies>
 
 	<build>
 		<plugins>

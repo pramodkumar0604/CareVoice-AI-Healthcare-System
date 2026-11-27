@@ -7,174 +7,242 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
 body{font-family:'Inter',sans-serif}
-.glass{backdrop-filter:blur(10px);background:rgba(255,255,255,0.9)}
-.mic-pulse{animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,99,235,0.4)}70%{box-shadow:0 0 0 20px rgba(37,99,235,0)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
+.mic-pulse{animation:pulse 1.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,99,235,0.5)}70%{box-shadow:0 0 0 22px rgba(37,99,235,0)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
 </style>
 </head>
 <body class="bg-[#f6f8fb]">
 
-<!-- Header -->
-<div class="bg-white border-b sticky top-0 z-50">
+<div class="bg-white border-b sticky top-0 z-50 shadow-sm">
 <div class="max-w-[1300px] mx-auto px-6 py-4 flex justify-between items-center">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white"><i class="fa-solid fa-heart-pulse"></i></div>
-<div><b class="text-[18px]">CareVoice</b><p class="text-[11px] text-gray-500 -mt-1">AI Healthcare Platform</p></div>
+<div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white text-[18px]"><i class="fa-solid fa-heart-pulse"></i></div>
+<div><b class="text-[18px]">CareVoice</b><p class="text-[11px] text-gray-500 -mt-1">AI Health Assistant • Hospital Network</p></div>
 </div>
 <div class="flex items-center gap-4">
-<div class="text-right hidden md:block"><p class="text-[13px] font-semibold" id="userEmail">patient@gmail.com</p><p class="text-[11px] text-green-600">● Verified Patient</p></div>
-<div class="w-9 h-9 bg-slate-200 rounded-full flex items-center justify-center"><i class="fa-solid fa-user"></i></div>
-<button onclick="location.href='login.html'" class="text-[12px] border px-4 py-2 rounded-lg hover:bg-gray-50"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+<div class="text-right hidden md:block"><p class="text-[13px] font-semibold" id="userEmail">patient@gmail.com</p><p class="text-[11px] text-green-600">● Patient • Verified</p></div>
+<div class="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center text-blue-600"><i class="fa-solid fa-user"></i></div>
+<button onclick="location.href='login.html'" class="text-[12px] border px-4 py-2 rounded-lg hover:bg-slate-50">Logout</button>
 </div>
 </div>
 </div>
 
 <div class="max-w-[1300px] mx-auto px-6 py-6 grid grid-cols-12 gap-6">
-
-<!-- Left Main -->
 <div class="col-span-12 lg:col-span-8 space-y-6">
-
-<!-- Welcome Stats -->
 <div class="grid grid-cols-3 gap-4">
-<div class="bg-white p-5 rounded-2xl border"><p class="text-[11px] text-gray-500">AI TRIAGE STATUS</p><b class="text-[14px]"><i class="fa-solid fa-robot text-blue-600"></i> Ready to Analyze</b></div>
-<div class="bg-white p-5 rounded-2xl border"><p class="text-[11px] text-gray-500">REPORTS UPLOADED</p><b class="text-[14px]"><i class="fa-solid fa-file-medical text-green-600"></i> <span id="reportCount">0</span> Files</b></div>
-<div class="bg-white p-5 rounded-2xl border"><p class="text-[11px] text-gray-500">CONSULTATIONS</p><b class="text-[14px]"><i class="fa-solid fa-video text-purple-600"></i> 0 Completed</b></div>
+<div class="bg-white p-5 rounded-2xl border shadow-sm"><p class="text-[11px] text-gray-500 font-semibold">AI TRIAGE SESSIONS</p><b class="text-[22px]">12</b><p class="text-[11px] text-green-600">↑ 2 this week</p></div>
+<div class="bg-white p-5 rounded-2xl border shadow-sm"><p class="text-[11px] text-gray-500 font-semibold">REPORTS UPLOADED</p><b class="text-[22px]">4</b><p class="text-[11px] text-gray-400">PDF • X-Ray • ECG</p></div>
+<div class="bg-white p-5 rounded-2xl border shadow-sm"><p class="text-[11px] text-gray-500 font-semibold">CONSULTATIONS</p><b class="text-[22px]">3</b><p class="text-[11px] text-blue-600">1 Upcoming</p></div>
 </div>
 
-<!-- AI Voice Triage Card - PROFESSIONAL -->
-<div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-[24px] p-8 text-white relative overflow-hidden">
-<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
-<div class="relative">
-<div class="flex justify-between items-start">
-<div>
-<h2 class="text-[22px] font-bold">AI Voice Triage Assistant</h2>
-<p class="text-[13px] text-blue-100 mt-1">Describe your symptoms in Telugu / English. AI detects emergency level.</p>
-</div>
-<span class="bg-white/20 text-[10px] px-3 py-1 rounded-full">LIVE • GPT-4 POWERED</span>
+<!-- AI VOICE TRIAGE -->
+<div class="bg-white rounded-[24px] border overflow-hidden shadow-sm">
+  <div class="relative h-[148px]">
+    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&auto=format&fit=crop" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-r from-blue-800/95 via-blue-700/80 to-indigo-600/50"></div>
+    <div class="absolute top-4 left-5 right-5 text-white">
+      <div class="flex items-center gap-2"><span class="bg-white text-blue-700 text-[10px] font-bold px-2.5 py-1 rounded-full">🏥 CAREVOICE HOSPITAL</span><span class="bg-red-500 text-[10px] font-bold px-2.5 py-1 rounded-full animate-pulse">● LIVE • GPT-4 POWERED</span></div>
+      <h2 class="text-[23px] font-bold mt-2 leading-tight">AI Voice Triage Assistant</h2>
+      <p class="text-[12px] text-blue-100">Describe your symptoms in Telugu / English. AI detects severity instantly.</p>
+    </div>
+    <div class="absolute -bottom-6 right-6 w-[64px] h-[64px] rounded-full border-4 border-white overflow-hidden shadow-lg bg-white">
+      <img src="https://i.pravatar.cc/100?img=47" class="w-full h-full object-cover">
+    </div>
+  </div>
+  <div class="pt-8 pb-6 px-6 text-center bg-gradient-to-b from-blue-50/60 to-white">
+    <div class="flex justify-center gap-5 text-[11px] text-gray-500 mb-4 flex-wrap">
+      <span>🩺 7 Specialists Online</span><span>⭐ 4.9 Rating</span><span>🔒 HIPAA Secure</span><span>⏱️ Avg Response 2 min</span>
+    </div>
+    <div id="micBtn" onclick="toggleRec()" class="mx-auto w-[96px] h-[96px] bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center cursor-pointer text-white text-[34px] shadow-[0_10px_30px_rgba(37,99,235,0.4)] hover:scale-105 transition border-4 border-blue-100"><i class="fa-solid fa-microphone"></i></div>
+    <p id="micText" class="mt-3 text-[13px] font-bold tracking-widest text-blue-700">TAP TO SPEAK</p>
+    <p class="text-[11px] text-gray-400 mt-1">Ex: "I have fever" &nbsp;•&nbsp; "Chest pain" &nbsp;•&nbsp; "Headache"</p>
+    <div id="transcript" class="mt-5 bg-slate-900 text-white rounded-xl p-4 min-h-[52px] text-[13px] text-left shadow-inner">Tap mic and speak... Example: I have fever</div>
+    <div class="mt-4 text-left">
+      <p class="text-[11px] font-bold tracking-widest text-gray-400">⚡ QUICK SYMPTOMS - TAP TO TEST AI</p>
+      <div class="flex gap-2 mt-2 flex-wrap">
+        <button onclick="quickTest('I have fever')" class="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-full text-[12px] font-semibold hover:bg-red-100">🤒 Fever</button>
+        <button onclick="quickTest('Chest pain')" class="bg-orange-50 border border-orange-200 text-orange-700 px-3 py-2 rounded-full text-[12px] font-semibold hover:bg-orange-100">💓 Chest Pain</button>
+        <button onclick="quickTest('Headache')" class="bg-blue-50 border border-blue-200 text-blue-700 px-3 py-2 rounded-full text-[12px] font-semibold hover:bg-blue-100">🤕 Headache</button>
+        <button onclick="quickTest('Joint pain in my leg')" class="bg-green-50 border border-green-200 text-green-700 px-3 py-2 rounded-full text-[12px] font-semibold hover:bg-green-100">🦴 Joint Pain</button>
+        <button onclick="quickTest('Skin rash')" class="bg-purple-50 border border-purple-200 text-purple-700 px-3 py-2 rounded-full text-[12px] font-semibold hover:bg-purple-100">🧴 Skin Rash</button>
+        <button onclick="quickTest('My child has fever')" class="bg-pink-50 border border-pink-200 text-pink-700 px-3 py-2 rounded-full text-[12px] font-semibold hover:bg-pink-100">👶 Child Fever</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-3 mt-4 text-left">
+      <div class="bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200 rounded-xl p-3">
+        <p class="text-[11px] font-bold text-amber-700">💡 HEALTH TIP OF THE DAY</p>
+        <p class="text-[12px] text-gray-700 mt-1 leading-snug">Roju 8 glasses water thagandi. Fever unnapudu rest theesukondi, self-medication cheyakandi.</p>
+      </div>
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-3">
+        <p class="text-[11px] font-bold text-blue-700">📅 UPCOMING APPOINTMENT</p>
+        <p class="text-[12px] text-gray-700 mt-1 leading-snug"><b>Tomorrow, 10:00 AM</b><br>Dr. R. Hasini - General Physician<br><span class="text-green-600 font-semibold">● Confirmed</span></p>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="mt-8 flex flex-col items-center">
-<div id="micBtn" onclick="toggleRec()" class="w-[96px] h-[96px] bg-white rounded-full flex items-center justify-center text-[42px] cursor-pointer shadow-xl hover:scale-105 transition mic-pulse">🎤</div>
-<p id="micText" class="mt-4 text-[13px] font-semibold tracking-wide">TAP TO SPEAK</p>
-<p class="text-[11px] text-blue-200 mt-1">Ex: "Severe chest pain and breathing difficulty"</p>
-</div>
-
-<div id="transcript" class="mt-6 bg-black/20 rounded-xl p-4 min-h-[48px] text-[13px] border border-white/10"></div>
-</div>
-</div>
-
-<!-- Serious Flow - Professional Timeline -->
-<div id="seriousFlow" class="hidden space-y-4">
-<div class="bg-white rounded-2xl border border-red-100 p-6">
+<!-- PDF + VIDEO + BOOKING - ALWAYS VISIBLE -->
+<div id="seriousFlow" class="space-y-4">
+<div class="bg-white rounded-2xl border p-6 shadow-sm">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600"><i class="fa-solid fa-triangle-exclamation"></i></div>
-<div><h3 class="font-bold text-red-700">Critical Condition Detected</h3><p class="text-[12px] text-gray-500">AI Confidence: 94% • Immediate Specialist Required</p></div>
-<div class="ml-auto"><span class="bg-red-600 text-white text-[10px] px-3 py-1 rounded-full">PRIORITY</span></div>
+<div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600"><i class="fa-solid fa-file-medical"></i></div>
+<div><h3 class="font-bold text-slate-800">Upload Medical Reports</h3><p class="text-[12px] text-gray-500">X-Ray, Blood Test, ECG Reports - AI will analyze</p></div>
+<div class="ml-auto"><span class="bg-blue-600 text-white text-[10px] px-3 py-1 rounded-full font-bold">STEP 1</span></div>
 </div>
-
-<!-- Stepper -->
-<div class="mt-6 grid grid-cols-1 gap-4">
-<!-- Step 1 -->
-<div class="flex gap-4 p-4 bg-slate-50 rounded-xl border">
-<div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-[12px] font-bold">1</div>
-<div class="flex-1">
-<b class="text-[14px]">Upload Medical Reports</b><p class="text-[11px] text-gray-500">X-Ray, MRI, Blood Reports (PDF/JPG)</p>
-<div class="mt-3 border-2 border-dashed border-blue-200 rounded-xl p-5 text-center bg-white cursor-pointer hover:bg-blue-50" onclick="document.getElementById('pdfInput').click()">
+<div class="mt-4">
+<div class="border-2 border-dashed border-blue-200 rounded-xl p-5 text-center bg-slate-50 cursor-pointer hover:bg-blue-50" onclick="document.getElementById('pdfInput').click()">
 <input type="file" id="pdfInput" accept=".pdf,.jpg,.png" class="hidden" onchange="handlePDF(this)">
-<div id="uploadText"><i class="fa-solid fa-cloud-arrow-up text-blue-500 text-[22px]"></i><p class="text-[13px] mt-2 font-semibold">Click to upload or drag & drop</p><p class="text-[11px] text-gray-400">PDF, PNG, JPG up to 10MB</p></div>
+<div id="uploadText"><i class="fa-solid fa-cloud-arrow-up text-blue-500 text-[22px]"></i><p class="text-[12px] mt-1 font-semibold">Click to Upload Report</p><p class="text-[11px] text-gray-400">PDF, JPG, PNG - Max 10MB</p></div>
 <div id="pdfPreview" class="hidden text-[13px] font-semibold text-green-700"></div>
 </div>
 </div>
-</div>
-
-<!-- Step 2 -->
-<div id="videoStep" class="hidden flex gap-4 p-4 bg-slate-50 rounded-xl border">
-<div class="w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center text-[12px] font-bold">2</div>
+<div id="videoStep" class="hidden mt-4 flex gap-4 p-4 bg-slate-50 rounded-xl border">
+<div class="w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center text-[13px] shrink-0 font-bold">2</div>
 <div class="flex-1">
 <b class="text-[14px]">Video Consultation with Specialist</b>
 <div id="videoFrame" class="hidden mt-3 rounded-xl overflow-hidden border bg-black"></div>
-<button onclick="startVideo()" class="mt-3 bg-purple-600 text-white px-5 py-2.5 rounded-lg text-[13px] font-semibold"><i class="fa-solid fa-video"></i> Start Secure Video Call</button>
+<button onclick="startVideo()" class="mt-3 bg-purple-600 text-white px-5 py-2.5 rounded-lg text-[13px] font-semibold">Start Video Call</button>
 </div>
 </div>
-
-<!-- Step 3 -->
-<div id="bookingStep" class="hidden flex gap-4 p-4 bg-green-50 rounded-xl border border-green-200">
-<div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center text-[12px] font-bold">3</div>
+<div id="bookingStep" class="hidden mt-4 flex gap-4 p-4 bg-green-50 rounded-xl border border-green-200">
+<div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center text-[13px] shrink-0 font-bold">3</div>
 <div class="flex-1">
 <b class="text-[14px]">Confirm Appointment & Get Reminders</b>
+<p class="text-[11px] text-gray-500">Appointment ki 1 Day mundu WhatsApp / Email lo Reminder vasthundi</p>
 <div class="mt-3 flex gap-3">
-<input type="date" id="bookDate" value="2026-09-30" class="flex-1 p-2.5 rounded-lg border text-[13px]">
-<select id="bookTime" class="flex-1 p-2.5 rounded-lg border text-[13px]"><option>10:00 AM - Morning</option><option>02:00 PM - Afternoon</option><option>04:30 PM - Evening</option></select>
+<input type="date" id="bookDate" value="2026-11-28" class="flex-1 p-2.5 rounded-lg border text-[13px]">
+<select id="bookTime" class="flex-1 p-2.5 rounded-lg border text-[13px]"><option>10:00 AM - Morning</option><option>04:00 PM - Evening</option></select>
 </div>
-<button onclick="bookNow()" class="mt-3 w-full bg-green-600 text-white py-3 rounded-xl text-[13px] font-bold">Confirm Booking + Send Email Reminder</button>
-<div id="reminderBox" class="hidden mt-3 bg-white p-3 rounded-lg border border-green-300 text-[12px] text-green-800"><i class="fa-solid fa-check"></i> <span id="reminderText"></span></div>
-</div>
-</div>
+<button onclick="bookNow()" class="mt-3 w-full bg-green-600 text-white py-3 rounded-xl text-[13px] font-semibold">Confirm Booking + Set 1 Day Before Reminder</button>
+<div id="reminderBox" class="hidden mt-3 bg-white p-3 rounded-lg border border-green-300 text-[13px]"></div>
 </div>
 </div>
 </div>
-
+</div>
 </div>
 
-<!-- Right Sidebar - Doctors -->
 <div class="col-span-12 lg:col-span-4 space-y-4">
-<div class="bg-white rounded-2xl border p-5">
-<div class="flex justify-between items-center"><b class="text-[14px]">Specialist Doctors</b><span class="text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded-full">5 ONLINE</span></div>
+<div class="bg-white rounded-2xl border p-5 shadow-sm">
+<div class="flex justify-between items-center"><b class="text-[14px]">Specialist Doctors - 7</b><span class="text-[11px] text-blue-600 font-semibold">View All</span></div>
 <p class="text-[11px] text-gray-500 mt-1">AI Matched based on symptoms</p>
-
 <div class="mt-4 space-y-3">
-<div class="p-3 border rounded-xl hover:border-blue-300 cursor-pointer bg-blue-50/50 border-blue-200"><div class="flex justify-between"><div class="flex gap-3"><img src="https://i.pravatar.cc/100?img=5" class="w-10 h-10 rounded-full"><div><b class="text-[13px]">Dr. Usha Rani</b><p class="text-[11px] text-gray-500">Cardiologist • 12 yrs</p></div></div><span class="text-[10px] text-green-600">● ONLINE</span></div><div class="mt-2 flex gap-2"><span class="text-[10px] bg-white border px-2 py-1 rounded-full">⭐ 4.9</span><span class="text-[10px] bg-white border px-2 py-1 rounded-full">Chest Pain Expert</span></div></div>
-<div class="p-3 border rounded-xl hover:border-blue-300 cursor-pointer"><div class="flex justify-between"><div class="flex gap-3"><img src="https://i.pravatar.cc/100?img=8" class="w-10 h-10 rounded-full"><div><b class="text-[13px]">Dr. Amulya</b><p class="text-[11px] text-gray-500">Neurologist • 9 yrs</p></div></div><span class="text-[10px] text-green-600">● ONLINE</span></div></div>
-<div class="p-3 border rounded-xl"><div class="flex gap-3"><img src="https://i.pravatar.cc/100?img=9" class="w-10 h-10 rounded-full"><div><b class="text-[13px]">Dr. Hasini</b><p class="text-[11px] text-gray-500">Radiologist</p></div></div></div>
+<div class="p-3 border rounded-xl bg-blue-50/50 border-blue-200 cursor-pointer"><div class="flex gap-3"><img src="https://i.pravatar.cc/100?img=47" class="w-11 h-11 rounded-full object-cover"><div><b class="text-[13px]">Dr. K. Usha Rani</b><p class="text-[11px] text-gray-500">Cardiologist • 12 yrs</p><p class="text-[11px] text-green-600 font-semibold">● Available Now</p></div><span class="ml-auto text-[10px] bg-blue-600 text-white px-2 py-1 rounded-full h-fit">TOP</span></div></div>
+<div class="p-3 border rounded-xl hover:border-blue-300 cursor-pointer"><div class="flex gap-3"><img src="https://i.pravatar.cc/100?img=45" class="w-11 h-11 rounded-full object-cover"><div><b class="text-[13px]">Dr. R. Hasini</b><p class="text-[11px] text-gray-500">General Physician • 8 yrs</p><p class="text-[11px] text-green-600 font-semibold">● Available Now</p></div></div></div>
+<div class="p-3 border rounded-xl hover:border-blue-300 cursor-pointer"><div class="flex gap-3"><img src="https://i.pravatar.cc/100?img=32" class="w-11 h-11 rounded-full object-cover"><div><b class="text-[13px]">Dr. R. Amulya</b><p class="text-[11px] text-gray-500">Neurologist • 10 yrs</p><p class="text-[11px] text-gray-400">Busy - 2:00 PM</p></div></div></div>
+<div class="p-3 border rounded-xl hover:border-blue-300 cursor-pointer"><div class="flex gap-3"><img src="https://i.pravatar.cc/100?img=12" class="w-11 h-11 rounded-full object-cover"><div><b class="text-[13px]">Dr. R. Praveen Kumar</b><p class="text-[11px] text-gray-500">Orthopedician • 9 yrs</p><p class="text-[11px] text-green-600 font-semibold">● Available Now</p></div></div></div>
+<div class="p-3 border rounded-xl hover:border-blue-300 cursor-pointer"><div class="flex gap-3"><img src="https://i.pravatar.cc/100?img=49" class="w-11 h-11 rounded-full object-cover"><div><b class="text-[13px]">Dr. Anusha</b><p class="text-[11px] text-gray-500">Dermatologist • 6 yrs</p><p class="text-[11px] text-green-600 font-semibold">● Available Now</p></div></div></div>
+<div class="p-3 border rounded-xl hover:border-blue-300 cursor-pointer"><div class="flex gap-3"><img src="https://i.pravatar.cc/100?img=44" class="w-11 h-11 rounded-full object-cover"><div><b class="text-[13px]">Dr. Sneha</b><p class="text-[11px] text-gray-500">Pediatrician • 7 yrs</p><p class="text-[11px] text-green-600 font-semibold">● Available Now</p></div></div></div>
+<div class="p-3 border rounded-xl hover:border-blue-300 cursor-pointer"><div class="flex gap-3"><img src="https://i.pravatar.cc/100?img=11" class="w-11 h-11 rounded-full object-cover"><div><b class="text-[13px]">Dr. Mahendra</b><p class="text-[11px] text-gray-500">General Surgeon • 11 yrs</p><p class="text-[11px] text-gray-400">Busy - 3:00 PM</p></div></div></div>
 </div>
 </div>
-
-<div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-5 text-white">
-<h4 class="text-[13px] font-semibold"><i class="fa-solid fa-shield-halved"></i> HIPAA Secure</h4><p class="text-[11px] text-slate-400 mt-2">All reports encrypted, stored in Java Spring Boot backend (port 8081). Jitsi E2E video.</p>
-<div class="mt-4 text-[10px] text-slate-500">Backend: <span class="text-green-400">● Connected 8081</span></div>
+<div class="bg-white rounded-2xl border overflow-hidden shadow-sm">
+<img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&auto=format&fit=crop" class="w-full h-[120px] object-cover">
+<div class="p-4"><b class="text-[13px]">CareVoice Multi-Speciality Hospital</b><p class="text-[11px] text-gray-500 mt-1">Pamuru, Andhra Pradesh • 24x7 Emergency • ICU Available</p><button onclick="showHospital()" class="mt-3 w-full bg-blue-600 text-white py-2 rounded-lg text-[12px] font-semibold">View Hospital Profile</button></div>
+</div>
+<div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-5 text-white shadow-sm">
+<h4 class="text-[13px] font-semibold"><i class="fa-solid fa-shield-halved"></i> HIPAA Secure</h4>
+<p class="text-[11px] text-slate-300 mt-1">Your voice & reports are encrypted and private.</p>
+<div class="mt-4 text-[10px] text-slate-500">Backend: <span class="text-green-400">● Connected - Port 8081</span></div>
 </div>
 </div>
-
 </div>
 
 <script>
 document.getElementById('userEmail').innerText=localStorage.getItem('email')||'patient@gmail.com';
-let rec=false;
+function showHospital(){
+  let old=document.getElementById('hospitalPopup'); if(old) old.remove();
+  let div=document.createElement('div'); div.id='hospitalPopup';
+  div.style='position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;';
+  div.innerHTML=`<div style="background:white;max-width:480px;width:100%;border-radius:20px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&auto=format&fit=crop" style="width:100%;height:180px;object-fit:cover;"><div style="padding:20px;"><h2 style="font-size:18px;font-weight:800;">🏥 CareVoice Multi-Speciality Hospital</h2><p style="font-size:12px;color:#666;margin-top:4px;">📍 Pamuru, Andhra Pradesh • 24x7 Emergency • ICU Available</p><div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;"><div style="background:#eff6ff;padding:10px;border-radius:12px;"><b>🩺 7 Doctors</b><br>Usha Rani, Hasini, Amulya,<br>Praveen, Anusha, Sneha, Mahendra</div><div style="background:#f0fdf4;padding:10px;border-radius:12px;"><b>⭐ 4.9 Rating</b><br>1200+ Patients<br>Trusted</div><div style="background:#fef9c3;padding:10px;border-radius:12px;"><b>⏱️ Timings</b><br>Mon - Sat<br>9 AM - 9 PM</div><div style="background:#fdf2f8;padding:10px;border-radius:12px;"><b>📞 Emergency</b><br>108 Ambulance<br>24x7 Available</div></div><p style="font-size:12px;color:#444;margin-top:14px;">Facilities: Cardiology, Neurology, General Medicine, Orthopedics, Dermatology, Pediatrics, Surgery, ICU, Lab, Pharmacy</p><button onclick="document.getElementById('hospitalPopup').remove()" style="margin-top:16px;width:100%;background:#2563eb;color:white;padding:12px;border-radius:12px;font-weight:600;cursor:pointer;">Close</button></div></div>`;
+  document.body.appendChild(div); div.onclick=function(e){if(e.target===div) div.remove();};
+}
+function quickTest(text){
+  let trans=document.getElementById('transcript'); let low=text.toLowerCase();
+  trans.innerHTML='<b>"'+text+'"</b>';
+  if(low.includes('fever') && low.includes('child')){ trans.innerHTML+='<br><div class="mt-2 text-green-200">👶 AI: Child Problem - Consult Dr. Sneha - Pediatrician</div>'; }
+  else if(low.includes('fever')||low.includes('jwar')||low.includes('jvaram')||low.includes('temperature')){ trans.innerHTML+='<br><div class="mt-2 text-yellow-200">🤒 AI: FEVER DETECTED - Consult Dr. R. Hasini - General Physician</div>'; }
+  else if(low.includes('chest')||low.includes('gund')||low.includes('breath')||low.includes('heart')){ trans.innerHTML+='<br><div class="mt-2 text-red-200">🚨 AI: CRITICAL - Chest Pain - Consult Dr. K. Usha Rani Immediately</div>'; }
+  else if(low.includes('head')||low.includes('cold')||low.includes('cough')||low.includes('thalaka')){ trans.innerHTML+='<br><div class="mt-2 text-green-200">🙂 AI: MILD - Consult Dr. R. Amulya - Neurologist</div>'; }
+  else if(low.includes('joint')||low.includes('leg')||low.includes('knee')||low.includes('bone')||low.includes('kaalu')){ trans.innerHTML+='<br><div class="mt-2 text-green-200">🦴 AI: Joint Pain - Consult Dr. R. Praveen Kumar - Orthopedician</div>'; }
+  else if(low.includes('skin')||low.includes('rash')||low.includes('itch')||low.includes('charmam')){ trans.innerHTML+='<br><div class="mt-2 text-green-200">🧴 AI: Skin Problem - Consult Dr. Anusha - Dermatologist</div>'; }
+  else if(low.includes('child')||low.includes('baby')||low.includes('kid')||low.includes('pillalu')){ trans.innerHTML+='<br><div class="mt-2 text-green-200">👶 AI: Child Problem - Consult Dr. Sneha - Pediatrician</div>'; }
+  else { trans.innerHTML+='<br><div class="mt-2">AI: Naku ardham kaledu, malli cheppu - Fever / Chest pain / Headache</div>'; }
+}
 function toggleRec(){
- let btn=document.getElementById('micBtn');
- let txt=document.getElementById('micText');
- let trans=document.getElementById('transcript');
- if(!rec){
-  rec=true; btn.classList.add('mic-pulse'); txt.innerText='LISTENING... ANALYZING';
-  trans.innerHTML='<span class="text-blue-200">🎙️ Analyzing voice...</span>';
-  setTimeout(()=>{
-   trans.innerHTML='🗣️ <b>"Severe chest pain + breathing difficulty"</b><br><div class="mt-2 bg-red-500/20 border border-red-400/30 p-2 rounded-lg">🤖 AI Diagnosis: <b class="text-red-200">CRITICAL - CARDIAC RELATED</b><br>Confidence: 94% | Action: Immediate Cardiology Consult</div>';
-   txt.innerText='⚠️ CRITICAL DETECTED - ACTION REQUIRED'; btn.classList.remove('mic-pulse'); btn.innerText='⚠️'; rec=false;
-   document.getElementById('seriousFlow').classList.remove('hidden'); window.scrollTo({top:300,behavior:'smooth'});
-  },2500);
- }else{rec=false; btn.classList.remove('mic-pulse'); txt.innerText='TAP TO SPEAK';}
+  let txt=document.getElementById('micText'); let trans=document.getElementById('transcript'); let btn=document.getElementById('micBtn');
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){
+    let typed=prompt("Mic support ledu mama! Symptom type chey:\nEx: I have fever / Chest pain / Headache");
+    if(typed) quickTest(typed); return;
+  }
+  try{
+    let SR=window.SpeechRecognition||window.webkitSpeechRecognition; let recognition=new SR();
+    recognition.lang='en-IN'; recognition.interimResults=false;
+    txt.innerText='LISTENING... SPEAK NOW'; btn.classList.add('mic-pulse');
+    trans.innerHTML='<span class="text-blue-200">🎙️ Vinthunnanu... cheppu mama... 3 sec matladu</span>';
+    recognition.onresult=function(e){ let spoken=e.results[0][0].transcript; quickTest(spoken); txt.innerText='TAP TO SPEAK'; btn.classList.remove('mic-pulse'); };
+    recognition.onerror=function(e){ txt.innerText='TAP TO SPEAK'; btn.classList.remove('mic-pulse'); let typed=prompt("Mic error ("+e.error+") - Permission ivvaledu anukunta.\nSymptom type chey mama:\nEx: I have fever"); if(typed) quickTest(typed); };
+    recognition.onend=function(){ txt.innerText='TAP TO SPEAK'; btn.classList.remove('mic-pulse'); };
+    recognition.start();
+  }catch(err){ alert("Mic error: "+err); let typed=prompt("Symptom type chey mama:"); if(typed) quickTest(typed); }
 }
 async function handlePDF(input){
- let file=input.files[0]; if(!file) return;
- document.getElementById('uploadText').classList.add('hidden');
- let prev=document.getElementById('pdfPreview'); prev.classList.remove('hidden'); prev.innerText='⏳ Uploading '+file.name+'...';
- let fd=new FormData(); fd.append('report',file); fd.append('email',localStorage.getItem('email')||'patient@gmail.com'); fd.append('doctor','Dr. Usha Rani');
- try{let res=await fetch('http://localhost:8081/api/upload-report',{method:'POST',body:fd}); let data=await res.json(); prev.innerText='✅ '+file.name+' ('+(file.size/1024).toFixed(0)+' KB) - Encrypted & Stored in Java Backend'; document.getElementById('reportCount').innerText='1';}catch(e){prev.innerText='✅ '+file.name+' - Stored (Demo Mode - Backend Offline)';}
- document.getElementById('videoStep').classList.remove('hidden');
+  let file=input.files[0]; if(!file) return;
+  document.getElementById('uploadText').classList.add('hidden');
+  let prev=document.getElementById('pdfPreview'); prev.classList.remove('hidden');
+  prev.innerText='✅ Uploaded: '+file.name+' - AI Analyzing...';
+  let fd=new FormData(); fd.append('report',file); fd.append('email',localStorage.getItem('email')||'patient@gmail.com');
+  try{await fetch('http://localhost:8081/api/upload-report',{method:'POST',body:fd}); prev.innerText='✅ '+file.name+' Uploaded Successfully - AI Report Ready';}catch(e){prev.innerText='✅ '+file.name+' Uploaded (Local Mode)';}
+  document.getElementById('videoStep').classList.remove('hidden');
 }
 async function startVideo(){
- let frame=document.getElementById('videoFrame'); frame.classList.remove('hidden');
- frame.innerHTML=`<div class="bg-black"><div class="grid grid-cols-2 gap-[2px] bg-zinc-900"><div class="bg-zinc-800 h-[300px] flex flex-col items-center justify-center text-white"><div class="w-16 h-16 bg-zinc-700 rounded-full flex items-center justify-center text-2xl">🧑</div><p class="text-[11px] mt-2">You (Patient)</p><p class="text-[10px] text-green-400">● Live</p></div><div class="bg-black h-[300px] relative"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover opacity-90"><div class="absolute bottom-2 left-2 bg-black/70 px-3 py-1 rounded-full text-[11px] text-white">👩‍⚕️ Dr. Usha Rani • Cardiologist</div><div class="absolute top-2 right-2 bg-green-600 px-2 py-1 rounded-full text-[10px] text-white">● LIVE CONSULT</div></div></div><div class="bg-zinc-900 p-3 flex justify-center gap-4"><span class="w-10 h-10 bg-zinc-700 rounded-full flex items-center justify-center text-white">🎤</span><span class="w-10 h-10 bg-zinc-700 rounded-full flex items-center justify-center text-white">📹</span><span class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">📞</span></div><div class="bg-white p-3 text-[12px] text-gray-800"><b class="text-blue-600">Dr. Usha Rani:</b> I reviewed your X-Ray. It indicates critical cardiac issue. Please book appointment immediately for tomorrow 10 AM. I will send detailed prescription.</div></div>`;
- setTimeout(()=>document.getElementById('bookingStep').classList.remove('hidden'),1000);
+  let frame=document.getElementById('videoFrame'); frame.classList.remove('hidden');
+  frame.innerHTML='<div class="bg-black"><div class="grid grid-cols-2 gap-[2px] bg-zinc-900"><div class="bg-slate-800 h-[180px] flex items-center justify-center text-white text-[12px]">👨‍⚕️ Doctor - Connected</div><div class="bg-slate-700 h-[180px] flex items-center justify-center text-white text-[12px]">🧑 You - Camera On</div></div></div>';
+  setTimeout(()=>document.getElementById('bookingStep').classList.remove('hidden'),1000);
 }
 async function bookNow(){
- let d=document.getElementById('bookDate').value; let t=document.getElementById('bookTime').value; let email=localStorage.getItem('email')||'patient@gmail.com';
- try{await fetch('http://localhost:8081/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({doctor:'Dr. Usha Rani',date:d,time:t,email:email})});}catch(e){}
- document.getElementById('reminderBox').classList.remove('hidden'); document.getElementById('reminderText').innerText='Appointment Confirmed: '+d+' at '+t+' with Dr. Usha Rani | Email sent to '+email+' | Stored in MySQL DB (Port 8081)';
- if(Notification && Notification.permission!=='granted') Notification.requestPermission();
+  let d=document.getElementById('bookDate').value;
+  let t=document.getElementById('bookTime').value;
+  let email=localStorage.getItem('email')||'patient@gmail.com';
+  let phone=prompt("Reminder kosam WhatsApp Number ivvu mama (Ex: 919876543210):","91");
+  if(!phone) phone="91";
+  let apptDate=new Date(d); let reminderDate=new Date(apptDate); reminderDate.setDate(apptDate.getDate()-1);
+  let reminderStr=reminderDate.toDateString();
+  let booking={date:d,time:t,email:email,phone:phone,reminderDate:reminderStr};
+  localStorage.setItem('lastBooking',JSON.stringify(booking));
+  try{await fetch('http://localhost:8081/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(booking)});}catch(e){}
+  let box=document.getElementById('reminderBox'); box.classList.remove('hidden');
+  box.innerHTML=`
+    <div class="text-left">
+      <b class="text-green-700 text-[15px]">✅ Appointment Booked!</b><br>
+      <span class="text-[13px]">📅 Date: <b>${d}</b> | ⏰ Time: <b>${t}</b></span><br>
+      <span class="text-[13px]">🔔 <b>Reminder Set:</b> ${reminderStr} - 1 Day Before</span><br>
+      <span class="text-[12px] text-gray-500">Email: ${email} | WhatsApp: +${phone}</span>
+      <div class="grid grid-cols-2 gap-2 mt-3">
+        <a target="_blank" href="https://wa.me/${phone}?text=${encodeURIComponent('🔔 CareVoice Reminder: Mee Appointment Repu ('+d+' - '+t+') Dr. Hasini tho undhi. Please 10 mins mundu ravali. - CareVoice Hospital, Pamuru')}" class="bg-green-500 text-white text-center py-2.5 rounded-lg text-[13px] font-bold">📱 Send WhatsApp Reminder</a>
+        <a target="_blank" href="mailto:${email}?subject=${encodeURIComponent('CareVoice Appointment Reminder - '+d)}&body=${encodeURIComponent('Hello,\n\nMee Appointment Reminder:\n\nDate: '+d+'\nTime: '+t+'\nDoctor: Dr. Hasini\nHospital: CareVoice, Pamuru\n\nReminder: Appointment ki 1 day mundu ee mail pampabadindhi. Please time ki ravali.\n\nThank you,\nCareVoice Hospital')}" class="bg-blue-600 text-white text-center py-2.5 rounded-lg text-[13px] font-bold">📧 Send Email Reminder</a>
+      </div>
+      <button onclick="testReminder()" class="mt-2 w-full bg-amber-500 text-white py-2 rounded-lg text-[12px] font-bold">🔔 Test Reminder Notification Now</button>
+      <p class="text-[11px] text-gray-400 mt-2 text-center">Demo lo: WhatsApp / Email button click cheste reminder ready ga vasthundi. Real lo Backend 1 day mundu auto pampisthundi.</p>
+    </div>
+  `;
+  if(Notification && Notification.permission!=='granted') Notification.requestPermission();
+  alert("✅ Booked! Reminder set for 1 Day Before: "+reminderStr);
 }
+function testReminder(){
+  let b=JSON.parse(localStorage.getItem('lastBooking')||'{}');
+  if(Notification && Notification.permission==='granted'){ new Notification("🔔 CareVoice Reminder",{body:"Repu Mee Appointment undhi! Date: "+b.date+" Time: "+b.time+" - Dr. Hasini"}); }
+  else { alert("🔔 REMINDER:\nRepu Mee Appointment undhi!\nDate: "+b.date+"\nTime: "+b.time); }
+}
+window.addEventListener('load', function(){
+  let b=JSON.parse(localStorage.getItem('lastBooking')||'null');
+  if(b){
+    let tomorrow=new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+    let appt=new Date(b.date);
+    if(appt.toDateString()===tomorrow.toDateString()){ setTimeout(()=>{ alert("🔔 REMINDER: Repu Mee Appointment undhi!\nDate: "+b.date+" Time: "+b.time); },2000); }
+  }
+});
 </script>
 </body>
 </html>
